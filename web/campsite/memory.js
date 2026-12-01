@@ -5,6 +5,7 @@
        → 줄 전체가 거의 함께(spread초 간격) 떠남 (같은 날 고침: 3초는 길다 → 1초, 띄어쓰기에도)
    - 3D 공간의 모닥불로 날아 들어가 그을리며 타고 → 불이 잠깐 솟고 → 연기(smoke.js). 떠나면 줄은 처음으로
    - 백스페이스: 줄에서 기다리는 글자는 지워짐. 이미 날아간 글자는 되돌릴 수 없음 (주인 요청 2026-11-20)
+     — 줄이 떠나면 입력 칸도 비움(조합이 끝난 뒤). 안 비우면 아이폰 한글 자판이 탄 글자를 다시 불러냄 (2026-12-01)
    - 날아가는 동안 카메라를 돌려도 목적지(불 속의 한 점)를 따라감
    - 동작 줄이기: 날지 않고 그 자리에서 천천히 사라짐(연기 없음)
    - 소리(타자 키·줄 바꿈 '띵'·타닥)는 tasks/campsite-4-sound.md 에서 — 여기엔 onKey·onReturn·onBurn 자리만 */
@@ -42,6 +43,7 @@ export function makeMemory({ view, fire, smoke, input, reduce, font, onKey, onRe
     ws.forEach((L, i) => { L.dep = t + i * M.spread; });
     if (ws.length && onReturn) onReturn();
     cursor = M.margin;
+    clearAfter = true; // 날아간 글자는 입력 칸에서도 비움 (조합이 끝난 뒤에)
   };
   const lineY = () => view.height - M.bottom;
   const setFont = px => { view.ctx.font = `${px}px ${font}`; }; // 굵기 없이 (픽셀 글꼴을 억지로 굵히면 뭉개짐)
@@ -76,7 +78,16 @@ export function makeMemory({ view, fire, smoke, input, reduce, font, onKey, onRe
     return true;
   };
   // 입력 칸: 조합이 끝난 글자만 찍는다(조합 중인 마지막 글자는 미리 보기). 칸은 가끔 비워 둔다
-  let spawned = 0, composing = false;
+  // 날아간 글자가 입력 칸에 남아 있으면, 아이폰에서 백스페이스를 누를 때 한글 자판이 앞 글자를 다시 조합 중으로 열어
+  // 이미 탄 글자가 줄에 되살아났음(2026-12-01). 그래서 줄이 떠나면 칸을 비움 — 조합 중에 비우면 자판이 꼬이므로 조합이 끝난 뒤에
+  let spawned = 0, composing = false, clearAfter = false;
+  const tidy = () => {
+    if (!clearAfter || composing) return;
+    clearAfter = false;
+    input.value = '';
+    spawned = 0;
+    preview = '';
+  };
   const sync = () => {
     const arr = [...input.value], done = composing ? Math.max(0, arr.length - 1) : arr.length;
     for (let k = done; k < spawned; k++) unstamp(); // 지움: 줄에서 기다리는 글자만
@@ -84,6 +95,7 @@ export function makeMemory({ view, fire, smoke, input, reduce, font, onKey, onRe
     spawned = done;
     preview = composing ? arr[arr.length - 1] || '' : '';
     if (!composing && arr.length > 24) { input.value = ''; spawned = 0; }
+    tidy();
   };
   input.addEventListener('compositionstart', () => { composing = true; lastType = now(); });
   input.addEventListener('compositionend', () => { composing = false; lastType = now(); sync(); });
@@ -96,6 +108,7 @@ export function makeMemory({ view, fire, smoke, input, reduce, font, onKey, onRe
     input.value = '';
     spawned = 0;
     preview = '';
+    clearAfter = false;
   });
 
   const glyph = (c, x, y, px, rot, color, alpha) => {
@@ -114,7 +127,7 @@ export function makeMemory({ view, fire, smoke, input, reduce, font, onKey, onRe
     // 타자 줄·날아가는 글자 그리기 (물체·불 위, 안개 아래)
     draw() {
       const t = now(), ctx = view.ctx, y = lineY();
-      if (t - lastType > M.idle && waiting().length) launch(); // 한참 안 침 (조합 중인 글자는 끝날 때까지 줄에 남음)
+      if (t - lastType > M.idle && waiting().length) { launch(); tidy(); } // 한참 안 침 (조합 중인 글자는 끝날 때까지 줄에 남음)
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       for (let i = letters.length - 1; i >= 0; i--) {

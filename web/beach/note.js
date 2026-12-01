@@ -7,6 +7,7 @@ import { NOTES } from './notes.js';
 import { el } from '../js/page-kit.js';
 
 const KEY = 'beachNote';
+const GUARD = 600; // 열린 직후 닫기를 받지 않는 시간 (ms)
 const STR = {
   close: { ko: '닫기', en: 'Close' },
   label: { ko: '병 속 쪽지', en: 'The note in the bottle' },
@@ -54,7 +55,13 @@ export function makeNote({ lang, onClose, onOpen }) {
       btn.type = 'button';
       paper.append(text, no);
       box.append(paper, btn);
-      box.addEventListener('click', e => { if (e.target === box || e.target === btn) close(); });
+      // 휴대폰에서는 병을 누른 손가락을 뗀 뒤에 '클릭'이 한 번 더 오는데, 그때 막 열린 쪽지 위에 떨어져 바로 닫혔음(안드로이드, 2026-12-01).
+      // 열린 직후 잠깐(GUARD)은 바깥 누르기로 닫지 않음
+      const opened = performance.now();
+      box.addEventListener('click', e => {
+        if (performance.now() - opened < GUARD) return;
+        if (e.target === box || e.target === btn) close();
+      });
       document.body.append(box);
       document.addEventListener('keydown', key);
       setTimeout(() => btn.focus({ preventScroll: true }), 50);
