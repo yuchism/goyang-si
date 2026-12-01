@@ -1,6 +1,7 @@
 # 일격필살 이조이 — 스승 SD(개그판) 시트 1장
 - status: brief
 - mode: needs-review
+- office: ready
 - brief: assets/briefs/joy/sheet-master-sd-brief.md
 - assets: assets/briefs/joy/sheet-master-sd.png (새로, git 추적)
 - 출처: 회의 2026-12-01 — 주인: "스승도 (개그캐가) 있었으면". 스승 시트(`manhwa-joy-sheet-master`)가 main에 들어온 뒤 연다.
@@ -31,3 +32,4 @@
 
 ## 메모
 - 2026-12-01 지시서 작성(Claude, 주인 회의). 스승 시트 2장이 main에 들어오면 `- office: ready` 줄을 머리에 넣어 연다.
+- 2026-12-01 스승 시트 2장(초승달 편집본) main에 들어옴 → `- office: ready`.

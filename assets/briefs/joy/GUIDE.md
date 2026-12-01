@@ -15,8 +15,8 @@
 | 캐릭터 시트 A — 외형(정면·3/4·옆·뒤, 디테일, 팔레트) | `assets/briefs/joy/sheet-a.png` |
 | 캐릭터 시트 B — 표정 8종 + SD(개그판) 4종 | `assets/briefs/joy/sheet-b.png` |
 | 캐릭터 시트 현대편 — 추리닝·대파검(정면·3/4·옆·뒤, 디테일, 동작 둘, SD, 팔레트) | `assets/briefs/joy/sheet-modern.png` |
-| 스승(라이벌) 시트 — 전신·삿갓·표정·지팡이 "쿵"·어린 조이 (볼 무늬는 아직 별 — 초승달로 편집 중) | `assets/briefs/joy/sheet-master.png` |
-| 스승 현대 시트 — 빨간 등산조끼·등산 폴·"샤샥" (볼 무늬는 아직 별 — 초승달로 편집 중) | `assets/briefs/joy/sheet-master-modern.png` |
+| 스승(라이벌) 시트 — 전신·삿갓·표정·지팡이 "쿵"·어린 조이 | `assets/briefs/joy/sheet-master.png` |
+| 스승 현대 시트 — 빨간 등산조끼·등산 폴·"샤샥" | `assets/briefs/joy/sheet-master-modern.png` |
 | 고정 엔딩 마스터 | `assets/briefs/joy/ending-master.png` |
 | 회차 시나리오 | 주인이 goyang-hq `manhwa/joy/<회차>-scenario.md`에 씀 → 하네스가 `assets/manhwa/joy/<회차>/scenario.md`로 복사 |
 | 회차 지시서 | `assets/briefs/joy/<회차>-brief.md` |
@@ -109,7 +109,7 @@ csf `GUIDE.md` 5장과 같다. 머리:
 - 고정 엔딩이 ending-master.png와 같은 나무·구도인가
 
 ## 8. 바뀐 기록
-- 2026-12-01 스승 시트 2장 들어옴(#65 그림, 주인이 손으로 끝냄 — 그림 검수가 "샤샥" 칸으로 다시 그리기를 되풀이해 막힘). 볼 무늬는 아직 별이라 ChatGPT 편집으로 초승달로 바꿀 예정.
+- 2026-12-01 스승 시트 2장 들어옴(#65 그림, 주인이 손으로 끝냄 — 그림 검수가 "샤샥" 칸으로 다시 그리기를 되풀이해 막힘). 볼 무늬는 주인이 ChatGPT 편집으로 검은 초승달로 바꿈(같은 날).
 - 2026-12-01 볼 무늬 규칙(주인): 모양은 그 사람의 상징(조이 별·스승 초승달), 색은 힘을 쓰는 방향(검정·파랑). 스승은 검은 초승달.
 - 2026-12-01 스승의 기술을 칼 "차착" → 지팡이 "쿵"으로 바꿈(주인 — 칼날막이 그림이 어색). 시트 티켓 다시(`office: ready 2`).
 - 2026-12-01 스승(라이벌) 설정·별 색깔 규칙·"차착" 예외 추가(주인 회의). 고전 복식/현대 복식 말 정리. 스승 시트는 하네스 티켓 `manhwa-joy-sheet-master`로.
