@@ -1,4 +1,5 @@
-# 일격필살 이조이 4화 「두루마리 휴지」 — 장 그림 4장 → 회차
+# 일격필살 이조이 4화 「죄랑 벌」 — 장 그림 4장 → 회차
+> 제목 바꿈(2026-12-01, 주인): 「두루마리 휴지」 → 「죄랑 벌」. `episodes.json` 제목만 고치고 HTML 다시 만듦
 - status: implemented
 - mode: needs-review
 - office: ready

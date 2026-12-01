@@ -1,9 +1,10 @@
-# 4화 「두루마리 휴지」 지시서
+# 4화 「죄랑 벌」 지시서
+> 제목 바꿈(2026-12-01, 주인): 「두루마리 휴지」 → 「죄랑 벌」
 - style: gag
 - outfit: modern
 - sheet: assets/briefs/joy/sheet-modern.png · assets/briefs/joy/sheet-b.png (조이) · assets/briefs/joy/sheet-master-modern.png · assets/briefs/joy/sheet-master-sd.png (스승)
 - 장 수: 4
-- 원작: 주인과 쓴 시나리오 "두루마리 휴지"(2026-12-01 회의). 장면·대사는 그대로, 글자 넣는 법은 `GUIDE.md` 4장대로.
+- 원작: 주인과 쓴 시나리오 "죄랑 벌"(옛 제목 "두루마리 휴지", 2026-12-01 회의). 장면·대사는 그대로, 글자 넣는 법은 `GUIDE.md` 4장대로.
 
 ## 이 화 공통 (그림 일꾼은 장마다 이것도 지킨다)
 - **이 화의 맛:** 개그판(2화와 같은 SD 그림체, `GUIDE.md` 5장 개그판). 04장 컷3 고정 엔딩만 진지판 화풍.
