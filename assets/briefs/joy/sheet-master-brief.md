@@ -1,6 +1,7 @@
 # 스승 캐릭터 시트 지시서 — 일격필살 이조이
 
-> 2026-12-01 회의(주인). 결과: `assets/briefs/joy/sheet-master.png` (1536×1024 근처, 가로)
+> 2026-12-01 회의(주인). 결과 2장: `assets/briefs/joy/sheet-master.png`(고전 복식) · `assets/briefs/joy/sheet-master-modern.png`(현대 복식), 둘 다 1536×1024 근처, 가로.
+> 현대 시트는 고전 시트를 먼저 그린 뒤, 그 그림을 참고로 그린다(같은 사람으로).
 > 참고 그림(먼저 열어 볼 것): `assets/briefs/joy/sheet-a.png`(화풍·조이의 디테일) · `assets/briefs/joy/master-flashback-ref.png`(1화 02장 컷3, 스승의 뒷모습 — 머리 모양을 이와 같게)
 
 ## 설정 (그림 일꾼이 알아야 할 것)
@@ -32,9 +33,33 @@ Layout on a plain off-white background:
 Style: same clean semi-realistic webtoon style as sheet-a.png, clear line art, soft shading. Title "MASTER" at the top in bold brush lettering, plus short English labels only.
 ```
 
+## 그림 요청 2 — 현대 복식 (그대로 쓴다)
+설정: 현대의 스승은 등산복 차림으로 다니고 등산 폴을 들고 다닌다. 칼 대신 **등산 폴로 "샤샥"** — 휘두르지 않고, 폴 마디를 한 뼘 빼냈다 넣는 것이 전부. 머리는 할아버지처럼 하얗지만 얼굴은 말끔하다(수염 없음).
+```text
+Create a MODERN-outfit character reference sheet for the same old swordmaster. Open sheet-master.png (his classic sheet) first and keep him recognizably the same man, and match the layout style of sheet-modern.png (eezeoee's modern sheet).
+
+Keep: same face shape and sharp cold eyes, same tall lean straight posture, the small BLACK star on his RIGHT cheek.
+Change for the modern version:
+- Hair pure white like a grandfather's, but neatly combed back and tied in a small low bun; face CLEAN-SHAVEN and well-groomed (no beard) — he looks tidy, healthy and younger than his white hair suggests
+- Hiking outfit in black and deep crimson: a technical hiking jacket (zipped), black hiking pants, sturdy hiking boots, a small backpack, a wide-brim hiking hat he can wear low over his eyes
+- Two collapsible trekking poles; one carries a BLACK knotted tassel tied to its wrist strap. The trekking pole is his "sword"
+
+Layout on a plain off-white background:
+1. Full-body turnaround: front, 3/4, side, back, same scale, hat off, holding the poles
+2. Full-body front view with the hiking hat low, face in shadow
+3. Expression heads: cold calm, faint cruel smile, polite fake smile (like a friendly hiker), slight sorrow
+4. His technique: he does NOT swing. Two small panels: (a) mid-walk, his hand gives one pole a tiny flick so a single telescopic section slides out a hand-width with a thin glint; (b) the section already back in, his face unchanged. No motion trails, no big effects
+5. Detail boxes: black star on the cheek, the trekking pole grip with the black tassel, the jacket zipper/collar
+6. Color palette strip: hair white, skin, jacket black, jacket crimson, pants black, star black, tassel black, pole silver
+
+Style: same clean semi-realistic webtoon style as sheet-a.png. Title "MASTER — MODERN" at the top in bold brush lettering, plus short English labels only.
+```
+
 ## 검수 볼 것
 - 머리 모양이 master-flashback-ref.png의 뒷모습과 같은가(상투 + 비녀 + 등 뒤로 늘어진 긴 흰머리)
 - 검은 별이 **오른쪽 볼**, 어린 조이의 별은 **왼쪽 볼**(검은 것·파란 것 둘)
 - 검·칼집이 조이와 같은 꼴이고 술만 검은색인가
 - 4번 칸이 정말 "움직임 없음"으로 보이는가(휘두르는 궤적·빛 효과가 없어야 함)
-- 글자는 MASTER와 짧은 영어 이름표만
+- 글자는 MASTER(현대 시트는 MASTER — MODERN)와 짧은 영어 이름표만
+- (현대) 고전 시트와 같은 사람으로 보이는가 — 얼굴·눈매·체격·오른쪽 볼 검은 별. 수염은 없고 얼굴이 말끔한가
+- (현대) 등산 폴 한 자루에 검은 술, "샤샥" 칸이 마디 한 뼘만 나온 정지 장면인가
