@@ -1,4 +1,5 @@
-# 8화 「시식 용돈」 지시서
+# 8화 「숨겨진 이중장부」 지시서
+> 제목 바꿈(2026-12-02, 주인): 「시식 용돈」 → 「숨겨진 이중장부」
 - style: serious
 - sheet: assets/briefs/csf/sheet-serious.png
 - 장 수: 7
