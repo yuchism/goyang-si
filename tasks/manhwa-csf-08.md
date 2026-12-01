@@ -1,6 +1,6 @@
-# 쫄깃 소넷맛 치킨 8화 「시식 용돈」 — 장 그림 8장 → 회차
-- status: brief
-- office: ready
+# 쫄깃 소넷맛 치킨 8화 「시식 용돈」 — 장 그림 7장 → 회차
+- status: implemented
+- office: done (헤드쿼터 #73, 그림 검수 다시 그리기 한도에 막혀 주인 요청으로 Claude가 손으로 끝냄 2026-12-02)
 - mode: needs-review
 - brief: assets/briefs/csf/08-brief.md
 - assets: assets/manhwa/csf/8/01.png ~ 08.png (새로, git 무시) · web/manhwa/csf/ 회차 (build_manhwa.py가 만듦)
@@ -26,12 +26,12 @@
 - 회차 만들기: `python3 tools/build_manhwa.py csf 8 --open 2026-12-25 --title "시식 용돈"` → `python3 tools/build_manhwa.py csf --check`.
 
 ## 요구사항
-- [ ] 그림 8장 요청 → 그림 검수 → `assets/manhwa/csf/8/01~08.png`
-- [ ] 회차 8화 만들기(공개일 2026-12-25, 제목 「시식 용돈」), `episodes.json`에 등록
+- [x] 그림 7장(지시서 고침 뒤) 요청 → 그림 검수 → `assets/manhwa/csf/8/01~07.png`
+- [x] 회차 8화 만들기(공개일 2026-12-25, 제목 「시식 용돈」), `episodes.json`에 등록
 - [ ] summary 끝에 장마다 한 줄: 그림 검수 회차 · 남은 걱정(얼굴·글자·거치대·화면 속 창·세일 딱지·태블릿 속 소넷)
 
 ## 확인
-- [ ] `node tools/check_structure.mjs` · `node tools/check_time.mjs` · `python3 tools/build_manhwa.py csf --check` 통과
+- [x] `node tools/check_structure.mjs` · `node tools/check_time.mjs` · `python3 tools/build_manhwa.py csf --check` 통과
 - [ ] (사람) 사람 검수에서: 8장을 이어서 볼 때 아저씨·소넷 얼굴이 장마다 같은 인물로 보임(시트 기준), 거치대가 7화 12장과 같은 물건으로 보임
 - [ ] (사람) 사람 검수에서: 크리스마스가 따뜻하게 보임(튀김기 위 전구 줄), 07장 컷3 "너도 월급 받자"가 뭉클함
 - [ ] (사람) 사람 검수에서: 말풍선·캡션·화면 속 창 글자가 지시서와 같음(소넷 속마음 손글씨의 괄호 포함), 실제 로고·앱·카드사 이름·실존 인물을 닮은 얼굴이 없음
@@ -45,3 +45,7 @@
 ## 메모
 - 2026-12-01 지시서·티켓 작성(Claude, 주인과 회의). 진지판, 8장. 주인 확인(2026-12-01) → `office: ready`.
 - 2026-12-01 그림 8장 요청(강고양이 씨, 하네스): `08-brief.md` 장 덩어리 + "이 화 공통" 그대로, 01~08 순서, 1024×1536. 거치대 기준 `assets/manhwa/csf/7/12.png`는 작업 공간에 없어(git 무시) 공개본 `web/manhwa/csf/ekzuz/12.webp`를 png로 옮겨 둠.
+- 2026-12-02 손으로 마무리(Claude, 주인과): 하네스는 옛 8장 지시서로 그렸고 03·04·05·07·08장이 다시 그리기 세 번 끝에 막힘. 그 사이 지시서가 7장으로 바뀜(옛 02장 빼고 03장을 부업 몽타주로). 주인이 ChatGPT로 3장을 새로·고쳐 그림(프롬프트 `review/#73 …/manual/PROMPTS.md`, ①~⑥).
+  - 새 번호 ← 그림: 01 ← 옛01 · 02 ← 주인(부업 몽타주, 아저씨 없이, "+원" 표시와 캡션 "그 무렵, 소넷은 몰래 돈을 모으고 있었다.") · 03 ← 주인(옛04 고침: 손글씨 숫자, 컷2 아저씨 손 클로즈업) · 04 ← 옛05(다시 그린 판, 아저씨 손 없음) · 05 ← 옛06 · 06 ← 옛07 · 07 ← 주인(옛08 고침: 15마리째, 컷2 태블릿 클로즈업, 엔딩 칸 글자)
+  - 옛 그림·주인 그림 원본은 `assets/manhwa/csf/8/raw/`(old-*, manual-*). 회차 8화 만듦(`998ae`, 공개 2026-12-25, 「시식 용돈」). 검사 셋 통과.
+  - 남은 걱정: 01·05·06장 아저씨 손이 반창고 대신 손목 붕대(지시서는 작은 반창고). 07장 엔딩 칸 「소넷 월급 — 가게 열면」 글자가 아직 작음.
