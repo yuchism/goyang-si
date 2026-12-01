@@ -17,6 +17,7 @@
 | 캐릭터 시트 현대편 — 추리닝·대파검(정면·3/4·옆·뒤, 디테일, 동작 둘, SD, 팔레트) | `assets/briefs/joy/sheet-modern.png` |
 | 스승(라이벌) 시트 — 전신·삿갓·표정·지팡이 "쿵"·어린 조이 | `assets/briefs/joy/sheet-master.png` |
 | 스승 현대 시트 — 빨간 등산조끼·등산 폴·"샤샥" | `assets/briefs/joy/sheet-master-modern.png` |
+| 스승 SD(개그판) 시트 — 고전·현대 SD, 표정 5종, SD 조이와 키 비교 | `assets/briefs/joy/sheet-master-sd.png` |
 | 고정 엔딩 마스터 | `assets/briefs/joy/ending-master.png` |
 | 회차 시나리오 | 주인이 goyang-hq `manhwa/joy/<회차>-scenario.md`에 씀 → 하네스가 `assets/manhwa/joy/<회차>/scenario.md`로 복사 |
 | 회차 지시서 | `assets/briefs/joy/<회차>-brief.md` |
