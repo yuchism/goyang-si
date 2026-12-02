@@ -46,19 +46,21 @@ export const fitStage = (W, H, sc, stage, view) => {
 };
 
 // 「항상 켜 두기」(방 설정 책, localStorage goyang.awake — ui.js와 같은 값)를 방 밖 페이지도 따른다.
-// 켜져 있거나 전체 화면이면 화면 깨우기(Wake Lock)를 요청하고, 다른 앱에 다녀오면(풀려 있으니) 다시 요청. 설정을 바꾸는 곳은 방 설정 책 하나
+// 켜져 있거나 전체 화면이면 화면 깨우기(Wake Lock)를 요청하고, 다른 앱에 다녀오면(풀려 있으니) 다시 요청.
+// 돌려주는 것으로 그 페이지에서도 켜고 끌 수 있다(캠핑장·해변 위 버튼, 2026-12-02) — 같은 기록이라 방에도 그대로. 화면 깨우기가 없는 브라우저면 null
 export const keepAwakeLikeRoom = () => {
   if (!navigator.wakeLock)
-    return;
+    return null;
   let wake = null, asking = false;
-  const want = () => {
+  const pref = () => {
     try {
-      return JSON.parse(localStorage.getItem('goyang.awake') || 'false') === true || !!document.fullscreenElement;
+      return JSON.parse(localStorage.getItem('goyang.awake') || 'false') === true;
     }
     catch (e) {
-      return !!document.fullscreenElement;
+      return false;
     }
   };
+  const want = () => pref() || !!document.fullscreenElement;
   const ask = async () => {
     if (document.visibilityState !== 'visible' || wake || asking || !want())
       return;
@@ -77,4 +79,15 @@ export const keepAwakeLikeRoom = () => {
   document.addEventListener('visibilitychange', ask);
   document.addEventListener('fullscreenchange', ask);
   ask();
+  return {
+    get on() { return pref(); },
+    toggle() {
+      const v = !pref();
+      try { localStorage.setItem('goyang.awake', JSON.stringify(v)); }
+      catch (e) { }
+      if (v) ask();
+      else if (wake && !document.fullscreenElement) { const w = wake; wake = null; w.release().catch(() => { }); }
+      return v;
+    },
+  };
 };

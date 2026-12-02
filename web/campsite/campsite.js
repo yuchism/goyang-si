@@ -19,7 +19,7 @@ import { makeMemory } from './memory.js';
 import { makeSound } from './sound.js';
 import { moonPhase, now, SOUTH } from '../js/time.js';
 import { gcEvent, pickLang, store } from '../js/util.js';
-import { el, freshVisit } from '../js/page-kit.js';
+import { el, freshVisit, keepAwakeLikeRoom } from '../js/page-kit.js';
 
 const DRAG = { speed: 0.007, slide: 2.2 }; // 끌 때 화면 1px당 돌아가는 각, 놓은 뒤 멈추는 빠르기
 const HOME = '/?from=campsite';
@@ -30,6 +30,9 @@ const STR = {
   home: { ko: '거실로', en: 'Living room' },
   soundOn: { ko: '소리 켬', en: 'Sound on' },
   soundOff: { ko: '소리 끔', en: 'Sound off' },
+  awakeOn: { ko: '켜 두기', en: 'Keep awake' },
+  awakeOff: { ko: '켜 두기 끔', en: 'Keep awake off' },
+  awakeTip: { ko: '켜 둔 동안 화면이 꺼지지 않아요 (방과 같은 설정)', en: 'Keeps the screen on while open (same setting as the room)' },
   type: { ko: '여기를 눌러 불에 태울 기억을 적어 보세요', en: 'Tap here and type a memory to burn' },
   trail: { ko: '숲 사이 오솔길로', en: 'Into the forest trail' },
   scene: { ko: '미스테리 캠핑장: 밤 호숫가, 가운데 모닥불. 좌우로 끌면 둘레를 돌아봐요', en: 'Mystery Campsite: a lakeside at night with a campfire in the middle. Drag sideways to look around' },
@@ -52,7 +55,9 @@ input.setAttribute('autocapitalize', 'off');
 input.setAttribute('aria-label', tr('type'));
 const snd = el('button', 'snd');
 snd.type = 'button';
-document.body.append(canvas, exit, snd, input);
+const corner = el('div', 'corner');
+corner.append(snd);
+document.body.append(canvas, exit, corner, input);
 // 기억 태우기 글자: 픽셀 글꼴 갈무리11(OFL, font/ — campsite.css @font-face). 들어올 때 받지 않고 조금 뒤에·처음 칠 때 받음.
 // 받기 전에는 아래 글꼴로 보이다가 받으면 바뀜
 const FONT = 'Galmuri11, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
@@ -72,6 +77,17 @@ const sound = makeSound({ store });
 const showSound = () => { snd.textContent = sound.on ? '♪ ' + tr('soundOn') : tr('soundOff'); snd.setAttribute('aria-pressed', String(sound.on)); };
 showSound();
 snd.addEventListener('click', () => { sound.toggle(); showSound(); });
+// 항상 켜 두기 (방 설정 책과 같은 기록 goyang.awake) — 불멍·해넘이를 보는 동안 화면이 꺼지지 않게 (주인 2026-12-02). 화면 깨우기가 없는 브라우저면 버튼 없음
+const awake = keepAwakeLikeRoom();
+if (awake) {
+  const ab = el('button', 'snd awake');
+  ab.type = 'button';
+  ab.title = tr('awakeTip');
+  const showAwake = () => { ab.textContent = awake.on ? '☼ ' + tr('awakeOn') : tr('awakeOff'); ab.setAttribute('aria-pressed', String(awake.on)); };
+  showAwake();
+  ab.addEventListener('click', () => { awake.toggle(); showAwake(); });
+  corner.prepend(ab);
+}
 const view = { ctx: stage.screen, get width() { return stage.width; }, get height() { return stage.height; }, project: stage.project };
 setTimeout(loadFont, 2500);
 input.addEventListener('focus', loadFont, { once: true });

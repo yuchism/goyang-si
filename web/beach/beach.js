@@ -18,7 +18,7 @@ import { makeNote, pickNote } from './note.js';
 import { makeSound } from './sound.js';
 import { now, dayKey } from '../js/time.js';
 import { gcEvent, pickLang, store } from '../js/util.js';
-import { el, freshVisit } from '../js/page-kit.js';
+import { el, freshVisit, keepAwakeLikeRoom } from '../js/page-kit.js';
 
 const VIEW = {
   horizon: 0.5,    // 지평선 (화면 높이 비율)
@@ -37,6 +37,9 @@ const STR = {
   bottle: { ko: '물가의 병 열기', en: 'Open the bottle on the shore' },
   soundOn: { ko: '소리 켬', en: 'Sound on' },
   soundOff: { ko: '소리 끔', en: 'Sound off' },
+  awakeOn: { ko: '켜 두기', en: 'Keep awake' },
+  awakeOff: { ko: '켜 두기 끔', en: 'Keep awake off' },
+  awakeTip: { ko: '켜 둔 동안 화면이 꺼지지 않아요 (방과 같은 설정)', en: 'Keeps the screen on while open (same setting as the room)' },
   set: { ko: '미스테리 해변: 바다 너머로 해가 지고 있어요. 좌우로 끌면 조금 둘러봐요', en: 'Mystery Beach: the sun is setting over the sea. Drag sideways to look around a little' },
   rise: { ko: '미스테리 해변: 바다 너머로 해가 뜨고 있어요. 좌우로 끌면 조금 둘러봐요', en: 'Mystery Beach: the sun is rising over the sea. Drag sideways to look around a little' },
 };
@@ -65,10 +68,23 @@ const sea = makeSea();
 const sound = makeSound({ store });
 const snd = el('button', 'snd');
 snd.type = 'button';
-document.body.append(snd);
+const corner = el('div', 'corner');
+document.body.append(corner);
+corner.append(snd);
 const showSound = () => { snd.textContent = sound.on ? '♪ ' + tr('soundOn') : tr('soundOff'); snd.setAttribute('aria-pressed', String(sound.on)); };
 showSound();
 snd.addEventListener('click', () => { sound.toggle(); showSound(); });
+// 항상 켜 두기 (방 설정 책과 같은 기록 goyang.awake) — 불멍·해넘이를 보는 동안 화면이 꺼지지 않게 (주인 2026-12-02). 화면 깨우기가 없는 브라우저면 버튼 없음
+const awake = keepAwakeLikeRoom();
+if (awake) {
+  const ab = el('button', 'snd awake');
+  ab.type = 'button';
+  ab.title = tr('awakeTip');
+  const showAwake = () => { ab.textContent = awake.on ? '☼ ' + tr('awakeOn') : tr('awakeOff'); ab.setAttribute('aria-pressed', String(awake.on)); };
+  showAwake();
+  ab.addEventListener('click', () => { awake.toggle(); showAwake(); });
+  corner.prepend(ab);
+}
 const bottle = makeBottle({ store, today: dayKey(now()), dev: DEV && Q.get('bottle') === '1', reduce, onLand: sound.land });
 const note = makeNote({ lang: LANG, onOpen: sound.paper });
 const openBottle = el('button', 'open-bottle', tr('bottle'));
