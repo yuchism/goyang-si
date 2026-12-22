@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+
+html { color-scheme: light; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: clamp(20px, 5vw, 64px) 16px;
+  background: #eee8dc;
+  color: #362f28;
+  font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+}
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(24px, 6vw, 64px);
+  background: #fffdf5;
+  border: 1px solid #e0d5c3;
+  border-radius: 4px;
+  box-shadow: 0 8px 28px #59452b18;
+  overflow-wrap: anywhere;
+}
+h1 {
+  margin: 0 0 1.5em;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  line-height: 1.4;
+}
+p {
+  margin: 0 0 1.2em;
+  font-size: clamp(1rem, 2.5vw, 1.125rem);
+  line-height: 1.9;
+  word-break: keep-all;
+}
+p:last-child { margin-bottom: 0; }
