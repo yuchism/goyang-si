@@ -51,11 +51,15 @@
   color: var(--letter-heading);
   margin-bottom: 1em;
 }
+.portrait-letter .signature {
+  margin: 1.5em 0 0;
+  text-align: right;
+}
 .portrait-letter .closing-paw {
   display: block;
   width: 30px;
   height: 30px;
-  margin: 1.2rem 0 0 auto;
+  margin: .2rem 0 0 auto;
   fill: var(--letter-paw);
   transform: rotate(18deg);
 }
