@@ -86,3 +86,12 @@
   width: 100%;
   height: auto;
 }
+.junyoung .yogurt-pause {
+  width: min(28%, 115px);
+  margin: 2.1rem auto 2.4rem;
+}
+.junyoung .yogurt-pause img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
