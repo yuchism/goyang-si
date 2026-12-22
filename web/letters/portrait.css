@@ -63,3 +63,17 @@
   fill: var(--letter-paw);
   transform: rotate(18deg);
 }
+.portrait-letter .family-photo {
+  width: min(100%, 520px);
+  margin: 2.8rem auto .5rem;
+  padding: 12px 12px 36px;
+  background: #fff;
+  border: 1px solid #e2dbd0;
+  box-shadow: 0 8px 20px #4b382b2b;
+  transform: rotate(-2deg);
+}
+.portrait-letter .family-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
