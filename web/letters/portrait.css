@@ -77,3 +77,12 @@
   width: 100%;
   height: auto;
 }
+.ijeong .slippers-pause {
+  width: min(34%, 150px);
+  margin: 2.1rem auto 2.4rem;
+}
+.ijeong .slippers-pause img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
