@@ -1,0 +1,61 @@
+.junyoung {
+  --portrait-image: url('junyoung/watercolor.jpg');
+  --letter-backdrop: radial-gradient(ellipse at top, #e3f0f9, #bcd6e9 65%, #a8c6df);
+  --letter-ink: #304354;
+  --letter-paw: #799db6;
+  --letter-heading: #416b8a;
+}
+.ijeong {
+  --portrait-image: url('ijeong/watercolor.png');
+  --letter-backdrop: radial-gradient(ellipse at top, #f8ede7, #edd8cf 65%, #e4c8bf);
+  --letter-ink: #493e3a;
+  --letter-paw: #b88c82;
+  --letter-heading: #985d58;
+}
+.portrait-letter {
+  background: var(--letter-backdrop);
+  color: var(--letter-ink);
+}
+.portrait-letter main {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #fffaf0;
+  border-color: #d9c9ad;
+  border-radius: 8px;
+  box-shadow: 0 12px 36px #344f692b;
+}
+.portrait-letter main::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: clamp(220px, 52vw, 380px);
+  background: var(--portrait-image) center top / cover no-repeat;
+  opacity: .28;
+  mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+  pointer-events: none;
+}
+.portrait-letter article {
+  padding-top: clamp(100px, 24vw, 175px);
+}
+.portrait-letter .paw-trail {
+  display: block;
+  width: min(48%, 240px);
+  height: auto;
+  margin: 0 0 12px auto;
+  fill: var(--letter-paw);
+  opacity: .85;
+}
+.portrait-letter h1 {
+  color: var(--letter-heading);
+  margin-bottom: 1em;
+}
+.portrait-letter .closing-paw {
+  display: block;
+  width: 30px;
+  height: 30px;
+  margin: 1.2rem 0 0 auto;
+  fill: var(--letter-paw);
+  transform: rotate(18deg);
+}
