@@ -10,6 +10,7 @@ export const CAL = {
     christmas:     { from: '12-14', to: '12-26' },                   // 크리스마스 시즌: 방의 트리, 창밖 산타
     christmasDays: { from: '12-24', to: '12-25' },                   // 이브·당일: TV 크리스마스 특집
     xmasPlaza:     { from: '11-15', to: '12-31' },                   // 크리스마스 광장 (XMAS_PLAZA_PLAN.md 2장): 광장에 트리·선물·전구 줄·펠리컨·불꽃·엘프, 약도엔 트리 광장 그림. 밖에도 광장은 열림(PLAZA_PLAN.md)
+    snowcatPlaza:  { from: '01-01', to: '02-29' },                   // 크리스마스 뒤 겨울 광장 눈고양이 조각상 (PLAZA_PLAN.md 7장)
     newyearsEve:   { date: '12-31' },
     newyear:       { date: '01-01' },
     catDay:        { date: '09-09' },

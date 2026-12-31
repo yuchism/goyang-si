@@ -6,7 +6,7 @@
    - 하늘 별·눈 일정·별똥별(PLAZA_PLAN.md 4-2, tasks/xmas-plaza-sky.md): 눈은 날짜로 정한 칸(누구에게나 같음)마다 오거나 그치고, 그친 밤엔 하늘 별이 반짝, 가끔 별똥별. 12/24·25 밤은 늘 눈
    - 불꽃(XMAS_PLAZA_PLAN.md 3-3, 「광장 불꽃」): 그날 밤 첫 방문에 몇 분, 12/24·25 밤은 크게(별·트리 모양). 방 불꽃과 같은 그리기(js/fw-core.js), 하늘 겹과 그림 사이
    - 동작 줄이기: 깜빡임·물결·넘어가기 없이 정지, 눈·별똥별·불꽃 없음, 별은 멈춘 점
-   - 미리보기(dev에서만 — ?dev=1, 또는 방 미리보기 도구를 켠 기기): ?night=1|0 (밤·낮 고정), ?t=HH:MM (그 시각으로), ?speed=60 (시계 빨리), ?probe=1, ?snow=1|0 (눈 고정), ?shoot=1 (별똥별 자주), ?fw=1|eve (불꽃 지금 · 크리스마스 크게), ?chime=1 (첫 탭 뒤 정각 종 한 번), ?guests=숫자 (손님 수 고정), ?elf=1|slip (엘프 자주 · 늘 미끄덩), ?sleigh=1 (썰매 자주), ?cat=1 (강고양이 씨 바로·자주), ?skate=1 (스케이트 둘 다 늘), ?elfrun=1 (땅 위 엘프 자주), ?peek=1 (쥐야쥐 빼꼼 자주) */
+   - 미리보기(dev에서만 — ?dev=1, 또는 방 미리보기 도구를 켠 기기): ?night=1|0 (밤·낮 고정), ?t=HH:MM (그 시각으로), ?speed=60 (시계 빨리), ?probe=1, ?snow=1|0 (눈 고정), ?snowcat=1 (눈고양이), ?shoot=1 (별똥별 자주), ?fw=1|eve (불꽃 지금 · 크리스마스 크게), ?chime=1 (첫 탭 뒤 정각 종 한 번), ?guests=숫자 (손님 수 고정), ?elf=1|slip (엘프 자주 · 늘 미끄덩), ?sleigh=1 (썰매 자주), ?cat=1 (강고양이 씨 바로·자주), ?skate=1 (스케이트 둘 다 늘), ?elfrun=1 (땅 위 엘프 자주), ?peek=1 (쥐야쥐 빼꼼 자주) */
 import { advanceClock, atHour, darkness, inPeriod, isNight, nightDark, nightOf, now, setSimMs, setSpeed, skyAt, strikesOf } from '../js/time.js';
 import { gcEvent, hash, pickLang, store } from '../js/util.js';
 import { el, fitStage, freshVisit, keepAwakeLikeRoom } from '../js/page-kit.js';
@@ -48,6 +48,7 @@ const CAT_DEV = DEV && Q.get('cat') === '1';
 const SKATE_DEV = DEV && Q.get('skate') === '1';
 const ELFRUN_DEV = DEV && Q.get('elfrun') === '1';
 const PEEK_DEV = DEV && Q.get('peek') === '1';
+const SNOWCAT_DEV = DEV && Q.get('snowcat') === '1';
 // 사계절 광장 미리보기 (PLAZA_PLAN.md 5장): ?event=xmas|none (크리스마스 소품·트리 전구·펠리컨·불꽃·엘프 켜고 끄기)
 const EVENT_DEV = !DEV ? null : Q.get('event') === 'none' ? false : Q.get('event') === 'xmas' ? true : null;
 const isXmas = d => EVENT_DEV !== null ? EVENT_DEV : inPeriod('xmasPlaza', d);
@@ -57,12 +58,14 @@ const FW_DEV = !DEV ? null : Q.get('fw') === 'eve' ? 'xmas' : Q.get('fw') === '1
 
 /* ───────── 글자 (기지·만화방과 같은 규칙: 저장한 언어 → 브라우저 언어) ───────── */
 const STR = {
-  title: { ko: '크리스마스 광장', en: 'Christmas Plaza' },
+  title: { ko: '고양시 광장', en: 'Goyang Plaza' },
   home: { ko: '고양.시 거실로', en: 'Back to the living room' },
   mbox: { ko: '오르골: 누르면 다음 캐럴', en: 'Music box: tap for the next carol' },
   vendor: { ko: '붕어빵 사장님 금붕생이', en: 'Goldfish taiyaki vendor' },
   carousel: { ko: '회전목마: 누르면 노래와 함께 돌아요', en: 'Carousel: tap to play a tune and spin' },
-  scene: { ko: '크리스마스 광장 풍경: 가운데 거대 트리, 왼쪽 회전목마와 붕어빵 노점, 오른쪽 스케이트장과 눈사람', en: 'Christmas plaza: a giant tree in the middle, a carousel and a fish-bread stall on the left, a skating rink and a snowman on the right' },
+  sceneXmas: { ko: '크리스마스 광장 풍경: 가운데 거대 트리, 왼쪽 회전목마와 붕어빵 노점, 오른쪽 스케이트장과 눈사람', en: 'Christmas plaza: a giant tree in the middle, a carousel and a fish-bread stall on the left, a skating rink and a snowman on the right' },
+  sceneSnowcat: { ko: '겨울 광장 풍경: 가운데 눈고양이 조각상, 왼쪽 회전목마와 붕어빵 노점, 오른쪽 스케이트장과 눈사람', en: 'Winter plaza: a snow-cat sculpture in the middle, a carousel and a fish-bread stall on the left, a skating rink and a snowman on the right' },
+  sceneBase: { ko: '고양시 광장 풍경: 왼쪽 회전목마와 붕어빵 노점, 오른쪽 스케이트장과 눈사람', en: 'Goyang plaza: a carousel and a fish-bread stall on the left, a skating rink and a snowman on the right' },
 };
 const LANG = pickLang(); // 방과 같은 규칙 (util.js)
 const tr = k => STR[k][LANG];
@@ -134,7 +137,7 @@ function build(cfg) {
   sc.style.width = W + 'px';
   sc.style.height = H + 'px';
   sc.setAttribute('role', 'img');
-  sc.setAttribute('aria-label', tr('scene'));
+  sc.setAttribute('aria-label', tr(isXmas(now()) ? 'sceneXmas' : inPeriod('snowcatPlaza', now()) || SNOWCAT_DEV ? 'sceneSnowcat' : 'sceneBase'));
   stage.append(sc);
   view.append(stage);
   document.title = tr('title');
@@ -516,7 +519,7 @@ function build(cfg) {
   sc.append(carousel.btn);
   const elfRun = makeElfRun(cfg, { RM, dev: ELFRUN_DEV }); // 땅 위 엘프: 트리 ↔ 회전목마 뒤
   const peek = makePeek(cfg, { RM, dev: PEEK_DEV }); // 쥐야쥐: 눈사람 뒤에서 빼꼼
-  const propOn = (p, xmas) => p.when === 'xmas' ? xmas : p.when === SEASON;
+  const propOn = (p, xmas, d = now()) => p.when === 'xmas' ? xmas : p.when === SEASON || inPeriod(p.when, d) || (SNOWCAT_DEV && p.when === 'snowcatPlaza');
   /* 눈사람을 누르면 (2026-11-17): 밑동을 축으로 뒤뚱뒤뚱(점점 잦아듦) + 머리·모자에서 눈가루가 폴폴. scene.json snowmanTap */
   const SMT = cfg.snowmanTap;
   let wobT = -1e9;
@@ -647,7 +650,7 @@ function build(cfg) {
     { y: () => cfg.music.at[1], on: c => c.xmas, draw: (t, c) => mbox.draw(g, t, c.dk) },
     { y: () => elfRun.y, on: c => c.xmas, update: (t, dt) => elfRun.update(t, dt, gXmas && gNight), draw: t => elfRun.draw(g, t) },
     { y: () => peek.y, on: c => c.snowman, update: t => peek.update(t), draw: t => peek.draw(g, t) },
-    ...PROPS.map(p => ({ y: () => p.y, on: c => propOn(p, c.xmas),
+    ...PROPS.map(p => ({ y: () => p.y, on: c => propOn(p, c.xmas, c.d),
       draw: p.id === 'tree' ? t => { drawProp(p); drawLights(t); } // 트리 전구·별은 트리 바로 위
         : p.id === 'carousel' ? (t, c) => { if (!carousel.draw(g, t, c.mix)) drawProp(p); } // 도는 회전목마(그림이 없으면 멈춘 소품)
           : () => drawProp(p) }))
