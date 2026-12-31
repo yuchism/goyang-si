@@ -111,9 +111,9 @@
 }
 .ijeong .lucky-pouch {
   display: inline-block;
-  width: 42px;
-  height: 42px;
-  margin-left: -18px;
-  background: url('eezeoee/lucky-pouch.png') center / 75px auto no-repeat;
+  width: 30px;
+  height: 36px;
+  margin-left: 3px;
+  background: url('eezeoee/lucky-pouch.png') center / 60px auto no-repeat;
   vertical-align: middle;
 }
