@@ -22,6 +22,7 @@ import { makeCarousel } from './carousel.js';
 import { makeElfRun } from './elfrun.js';
 import { makePeek } from './peek.js';
 import { makeGiftPop } from './giftpop.js';
+import { makeSnowcatTap } from './snowcat.js';
 import { makeTaiyaki } from './taiyaki.js';
 import { depthOf, frameMeta } from './plaza-kit.js';
 
@@ -514,12 +515,13 @@ function build(cfg) {
   sc.append(mbox.btn);
   /* ── 소품 (PLAZA_PLAN.md 2장): 낮 그림 위에 밤 그림을 mix만큼 — 배경과 같은 낮·밤 넘어가기 */
   const PROPS = cfg.props.list.map(p => ({ ...p, im: ['day', 'night'].map(n => Object.assign(new Image(), { src: `props/${p.id}-${n}.webp?v=${cfg.v}` })) }));
+  const snowcat = makeSnowcatTap(cfg, { RM });
   // 회전목마는 오르골 노래가 나올 때만 돈다 — 펠리컨이든 회전목마든 누르면 같은 순서로 다음 노래
   const carousel = makeCarousel(cfg, { RM, playing: () => mbox.playing(), onTap: () => mbox.tap(), label: tr('carousel') });
   sc.append(carousel.btn);
   const elfRun = makeElfRun(cfg, { RM, dev: ELFRUN_DEV }); // 땅 위 엘프: 트리 ↔ 회전목마 뒤
   const peek = makePeek(cfg, { RM, dev: PEEK_DEV }); // 쥐야쥐: 눈사람 뒤에서 빼꼼
-  const propOn = (p, xmas, d = now()) => p.when === 'xmas' ? xmas : p.when === SEASON || inPeriod(p.when, d) || (SNOWCAT_DEV && p.when === 'snowcatPlaza');
+  const propOn = (p, xmas, d = now()) => p.when === 'xmas' ? xmas : p.when === 'snowcatPlaza' ? !xmas && (inPeriod(p.when, d) || SNOWCAT_DEV) : p.when === SEASON || inPeriod(p.when, d);
   /* 눈사람을 누르면 (2026-11-17): 밑동을 축으로 뒤뚱뒤뚱(점점 잦아듦) + 머리·모자에서 눈가루가 폴폴. scene.json snowmanTap */
   const SMT = cfg.snowmanTap;
   let wobT = -1e9;
@@ -564,6 +566,8 @@ function build(cfg) {
     g.globalAlpha = 1;
   };
   const drawProp = p => {
+    if (p.id === 'snowcat')
+      return snowcat.draw(g, p, drawPropAt, performance.now() / 1000);
     if (p.id === 'snowman') {
       const a = wobble(p, performance.now() / 1000), im = p.im[0];
       if (a && im.naturalWidth) { // 밑동 가운데를 축으로 기울여 그림
@@ -635,6 +639,9 @@ function build(cfg) {
       peek.poke(t); // 눈사람 뒤 쥐야쥐가 퐁
       return;
     }
+    const catProp = PROPS.find(p => p.id === 'snowcat' && propOn(p, isXmas(now())));
+    if (catProp && snowcat.tap(catProp, x, y, t))
+      return;
     if (isXmas(now()) && tapTree(x, y, t)) // 트리: 불빛 물결 + 별 번쩍, 트리 둘레 손님은 멈춰 올려다봄
       guests.lookUp(treeBox[0] - cfg.guests.lookNear, treeBox[2] + cfg.guests.lookNear, t);
   });
