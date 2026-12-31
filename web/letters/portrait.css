@@ -95,18 +95,18 @@
   width: 100%;
   height: auto;
 }
-.ijeong .cat-postscript {
+.portrait-letter .cat-postscript {
   display: flex;
   align-items: flex-start;
   gap: clamp(12px, 3vw, 22px);
   margin-top: 2.5rem;
 }
-.ijeong .cat-postscript > img {
+.portrait-letter .cat-postscript > img {
   flex: 0 0 clamp(58px, 15vw, 96px);
   width: clamp(58px, 15vw, 96px);
   height: auto;
 }
-.ijeong .cat-postscript p:last-child {
+.portrait-letter .cat-postscript p:last-child {
   margin-bottom: 0;
 }
 .ijeong .lucky-pouch {
