@@ -109,3 +109,10 @@
 .ijeong .cat-postscript p:last-child {
   margin-bottom: 0;
 }
+.ijeong .lucky-pouch {
+  display: inline-block;
+  width: 72px;
+  height: auto;
+  margin-left: .15em;
+  vertical-align: middle;
+}
