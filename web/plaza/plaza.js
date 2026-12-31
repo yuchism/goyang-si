@@ -510,7 +510,7 @@ function build(cfg) {
   /* ── 강고양이 씨 나들이 (PLAZA_PLAN.md 4-5, catvisit.js): 방과 상관없이 가끔 트리 앞에 */
   const kitty = makeCatVisit(cfg, { rnd, RM, depthAt, dev: CAT_DEV });
   /* ── 오르골 (XMAS_PLAZA_PLAN.md 3-2, musicbox.js): 펠리컨 오기 전 임시 상자 */
-  const mbox = makeMusicBox(cfg, { Snd, RM, label: tr('mbox') });
+  const mbox = makeMusicBox(cfg, { Snd, RM, label: tr('mbox'), selectFiles: () => isXmas(now()) ? cfg.music.files : cfg.music.regularFiles });
   sc.append(mbox.btn);
   /* ── 소품 (PLAZA_PLAN.md 2장): 낮 그림 위에 밤 그림을 mix만큼 — 배경과 같은 낮·밤 넘어가기 */
   const PROPS = cfg.props.list.map(p => ({ ...p, im: ['day', 'night'].map(n => Object.assign(new Image(), { src: `props/${p.id}-${n}.webp?v=${cfg.v}` })) }));
@@ -728,6 +728,7 @@ function build(cfg) {
     snowK += (snowTo - snowK) * ease;
     drawStars(t);
     const xmas = isXmas(now());
+    mbox.sync();
     mbox.btn.hidden = !xmas;
     if (xmas) {
       roofs.update(t, dt, starK, gXmas, gEve);

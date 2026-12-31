@@ -1,14 +1,15 @@
-/* 크리스마스 광장 오르골 (XMAS_PLAZA_PLAN.md 3-2): 트리 앞 펠리컨 자리의 작은 오르골 상자. 누를 때마다 다음 캐럴 → … → 안 나옴.
+/* 광장 오르골 (XMAS_PLAZA_PLAN.md 3-2, tasks/plaza-seasonal-music.md): 트리 앞 펠리컨 자리의 작은 오르골 상자. 누를 때마다 계절별 다음 곡 → … → 안 나옴.
    - 펠리컨(web/plaza/pelican.webp, 주인이 ChatGPT로 그림 · tools/make_plaza_pelican.py): 노래 중 ①~④ 손잡이 돌리기, 꺼지면 ⑤ 졸기.
      받침대 오른쪽 다리 바닥(pelican.anchor)이 music.at에 온다. 그림을 못 받으면 예전 임시 상자를 코드로 그린다
    - 소리: sound.js Snd(방과 같은 오디오)로 녹음을 통째로 받아 풀고(range 요청 없이 — 서비스 워커와 다투지 않게) 같은 곡을 되풀이
    - 누르는 것 자체가 소리를 켜겠다는 뜻이라, 소리가 꺼져 있어도 연다(거실 설정은 바꾸지 않음)
    - 페이지를 나갔다 오면 다시 「안 나옴」부터 (기억하지 않음). 동작 줄이기: 손잡이·음표 멈춤, 소리는 그대로 */
 import { tintAtop } from './plaza-kit.js';
-export function makeMusicBox(cfg, { Snd, RM, label }) {
-  const M = cfg.music, n = M.files.length;
+export function makeMusicBox(cfg, { Snd, RM, label, selectFiles }) {
+  const M = cfg.music;
   const bufs = {}, busy = {};
-  let idx = 0, src = null, gain = null, playT = 0, loading = false;
+  let idx = 0, src = null, gain = null, playT = 0, loading = false, request = 0;
+  let files = [], fileKey = '';
   const stop = () => {
     if (src) {
       try {
@@ -19,14 +20,26 @@ export function makeMusicBox(cfg, { Snd, RM, label }) {
     }
     src = null;
   };
-  const get = i => {
-    if (bufs[i])
-      return Promise.resolve(bufs[i]);
-    if (!busy[i])
-      busy[i] = fetch('../' + M.files[i]).then(r => r.arrayBuffer()).then(b => Snd.ac.decodeAudioData(b)).then(buf => (bufs[i] = buf));
-    return busy[i];
+  const syncFiles = () => {
+    const next = selectFiles(), key = next.join('|');
+    if (key !== fileKey) {
+      fileKey = key;
+      files = next;
+      idx = 0;
+      request++;
+      stop();
+      loading = false;
+    }
+    return files;
   };
-  const play = i => {
+  const get = file => {
+    if (bufs[file])
+      return Promise.resolve(bufs[file]);
+    if (!busy[file])
+      busy[file] = fetch('../' + file).then(r => r.arrayBuffer()).then(b => Snd.ac.decodeAudioData(b)).then(buf => (bufs[file] = buf));
+    return busy[file];
+  };
+  const play = (file, token) => {
     stop();
     if (!Snd.ac)
       return;
@@ -36,8 +49,8 @@ export function makeMusicBox(cfg, { Snd, RM, label }) {
       gain.connect(Snd.master);
     }
     loading = true;
-    get(i).then(buf => {
-      if (idx - 1 !== i) // 받는 사이 다른 곡으로 넘어갔으면 버림
+    get(file).then(buf => {
+      if (token !== request) // 받는 사이 곡이나 계절이 바뀌었으면 버림
         return;
       loading = false;
       stop();
@@ -47,10 +60,12 @@ export function makeMusicBox(cfg, { Snd, RM, label }) {
       src.connect(gain);
       src.start();
       playT = performance.now() / 1000;
-    }).catch(() => { loading = false; });
+    }).catch(() => { if (token === request) loading = false; });
   };
   const tap = () => {
-    idx = (idx + 1) % (n + 1);
+    const available = syncFiles();
+    idx = (idx + 1) % (available.length + 1);
+    const token = ++request;
     if (!idx) {
       stop();
       loading = false;
@@ -60,7 +75,7 @@ export function makeMusicBox(cfg, { Snd, RM, label }) {
       Snd.toggle();
     else if (Snd.ac && Snd.ac.state !== 'running')
       Snd.ac.resume();
-    play(idx - 1);
+    play(available[idx - 1], token);
   };
   // 누르는 자리 (장면 좌표 단추)
   const btn = document.createElement('button');
@@ -198,5 +213,5 @@ export function makeMusicBox(cfg, { Snd, RM, label }) {
     g.restore();
   };
   // playing: 노래가 실제로 나오는 중 — 도는 회전목마도 이것을 본다(carousel.js). tap: 회전목마를 눌러도 같은 순서로 넘김
-  return { btn, draw, tap, state: () => idx, playing: () => idx > 0 && !!src };
+  return { btn, draw, tap, sync: syncFiles, state: () => (syncFiles(), idx), playing: () => (syncFiles(), idx > 0 && !!src) };
 }
